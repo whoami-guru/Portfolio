@@ -33,7 +33,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
             src={PROFILE.faviconUrl}
             alt="G logo"
             referrerPolicy="no-referrer"
-            className="size-8 shrink-0 rounded-full object-cover ring-1 ring-border bg-white"
+            className="size-8 shrink-0 rounded-lg object-contain"
           />
           <span className="font-display text-[15px] font-bold">{PROFILE.name}</span>
         </a>
@@ -46,7 +46,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                 <a
                   href={`#${item.id}`}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative inline-flex items-center px-3 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  className={`group relative inline-flex items-center px-3 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                     isActive
                       ? 'text-primary'
                       : 'text-muted-foreground hover:text-foreground'
@@ -55,8 +55,8 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute right-3 bottom-1 left-3 h-0.5 rounded-full bg-primary transition-opacity duration-150 ${
-                      isActive ? 'opacity-100' : 'opacity-0'
+                    className={`absolute right-3 bottom-1 left-3 h-0.5 origin-left rounded-full bg-primary transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
                 </a>

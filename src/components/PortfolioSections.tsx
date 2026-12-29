@@ -137,8 +137,9 @@ export function PortfolioSections({ onOpenResume, onSelectCertificate }: Portfol
         <div className="relative mx-auto max-w-6xl px-5 py-14 sm:py-20 lg:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_auto] lg:gap-16">
             <div className="min-w-0 text-center lg:text-left">
-              <p className="text-sm font-medium text-muted-foreground">
-                Open to internships &amp; software projects · {PROFILE.location}
+              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-xs">
+                <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
+                <span>Open to internships &amp; software opportunities</span>
               </p>
 
               <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -352,7 +353,7 @@ export function PortfolioSections({ onOpenResume, onSelectCertificate }: Portfol
                       <GraduationCap className="size-4" />
                       <span>{item.period}</span>
                     </div>
-                    <span className="font-mono text-sm font-medium text-foreground tabular-nums">
+                    <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-xs font-semibold text-primary tabular-nums">
                       {item.scoreLabel}: {item.scoreValue}
                     </span>
                   </div>
@@ -574,14 +575,17 @@ export function PortfolioSections({ onOpenResume, onSelectCertificate }: Portfol
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
                       <Award className="size-5" />
                     </span>
-                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                    <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-xs font-semibold text-primary tabular-nums whitespace-nowrap">
                       {cert.period}
                     </span>
                   </div>
 
-                  <p className="mt-4 text-xs font-medium text-primary">
-                    {cert.issuer} · {cert.scoreText}
-                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-medium text-muted-foreground">{cert.issuer}</span>
+                    <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary tabular-nums whitespace-nowrap">
+                      {cert.scoreText}
+                    </span>
+                  </div>
                   <h3 className="mt-1 text-lg font-semibold text-foreground">{cert.title}</h3>
                   <p className="mt-1.5 flex-1 text-sm text-muted-foreground">
                     {cert.credentialNote}

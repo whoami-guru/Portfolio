@@ -8,7 +8,7 @@ export interface EducationItem {
   summary: string;
 }
 
-export type SkillCategory = 'All' | 'Programming' | 'Web & Databases' | 'Tools & Systems' | 'Hardware & Office';
+export type SkillCategory = 'All' | 'Programming' | 'Web & Databases' | 'Tools & Systems' | 'Hardware';
 
 export interface SkillItem {
   name: string;
@@ -66,7 +66,7 @@ export const PROFILE = {
   heroSummary:
     'I am a B.E. Computer Science and Engineering student at Sethu Institute of Technology. I enjoy building simple, useful software, websites, and AI tools while learning something new every day.',
   photoUrl: '/assets/aistudio/Profile_1e8338f3.png',
-  faviconUrl: '/assets/aistudio/icon_88fb16ff.png',
+  faviconUrl: '/favicon.svg',
   resumePdfUrl: '/Guruprasath_R_S_Resume.pdf',
   location: 'Madurai, Tamil Nadu, India',
   email: 'guruprasathsg74@gmail.com',
@@ -131,7 +131,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   'Programming',
   'Web & Databases',
   'Tools & Systems',
-  'Hardware & Office',
+  'Hardware',
 ];
 
 export const SKILLS: SkillItem[] = [
@@ -152,13 +152,13 @@ export const SKILLS: SkillItem[] = [
   { name: 'Linux', category: 'Tools & Systems', note: 'Command line & workflows', iconKey: 'terminal' },
   { name: 'Windows', category: 'Tools & Systems', note: 'Desktop environment', iconKey: 'monitor' },
   { name: 'Photoshop', category: 'Tools & Systems', note: 'Visual editing & graphics', iconKey: 'image' },
+  { name: 'Word', category: 'Tools & Systems', note: 'Reports & documentation', iconKey: 'file-text' },
+  { name: 'Excel', category: 'Tools & Systems', note: 'Sheets & data tracking', iconKey: 'table' },
+  { name: 'PowerPoint', category: 'Tools & Systems', note: 'Clear slide decks', iconKey: 'presentation' },
 
-  // Hardware & Office
-  { name: 'Arduino', category: 'Hardware & Office', note: 'Microcontroller projects', iconKey: 'cpu' },
-  { name: 'Raspberry Pi Pico', category: 'Hardware & Office', note: 'Tiny board prototyping', iconKey: 'cpu' },
-  { name: 'Word', category: 'Hardware & Office', note: 'Reports & documentation', iconKey: 'file-text' },
-  { name: 'Excel', category: 'Hardware & Office', note: 'Sheets & data tracking', iconKey: 'table' },
-  { name: 'PowerPoint', category: 'Hardware & Office', note: 'Clear slide decks', iconKey: 'presentation' },
+  // Hardware
+  { name: 'Arduino', category: 'Hardware', note: 'Microcontroller projects', iconKey: 'cpu' },
+  { name: 'Raspberry Pi Pico', category: 'Hardware', note: 'Tiny board prototyping', iconKey: 'cpu' },
 ];
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = ['All', 'Web', 'AI'];

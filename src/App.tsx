@@ -10,9 +10,9 @@ type ThemeMode = 'dark' | 'light';
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
-    if (typeof window === 'undefined') return 'dark';
+    if (typeof window === 'undefined') return 'light';
     const saved = window.localStorage.getItem('portfolio-theme');
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   const [activeSection, setActiveSection] = useState<string>('home');

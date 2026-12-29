@@ -172,10 +172,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   <strong className="text-slate-900">Web &amp; Databases:</strong> HTML5, CSS3, MySQL, MongoDB
                 </p>
                 <p>
-                  <strong className="text-slate-900">Tools &amp; Systems:</strong> Git, Linux, Windows, Photoshop
+                  <strong className="text-slate-900">Tools &amp; Systems:</strong> Git, Linux, Windows, Photoshop, Word, Excel, PowerPoint
                 </p>
                 <p>
-                  <strong className="text-slate-900">Hardware &amp; Office:</strong> Arduino, Raspberry Pi Pico, Word, Excel, PowerPoint
+                  <strong className="text-slate-900">Hardware:</strong> Arduino, Raspberry Pi Pico
                 </p>
               </div>
             </div>
