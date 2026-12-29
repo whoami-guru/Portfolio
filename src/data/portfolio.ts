@@ -8,25 +8,25 @@ export interface EducationItem {
   summary: string;
 }
 
-export type SkillCategory = 'All' | 'Programming' | 'Web & Databases' | 'Tools & Systems' | 'Hardware & Office';
+export type SkillCategory = 'All' | 'Programming' | 'Web & Databases' | 'Tools & Systems' | 'Hardware';
 
 export interface SkillItem {
   name: string;
   category: Exclude<SkillCategory, 'All'>;
   note: string;
   iconKey:
-    | 'code'
-    | 'terminal'
-    | 'globe'
-    | 'palette'
-    | 'database'
-    | 'git'
-    | 'cpu'
-    | 'image'
-    | 'file-text'
-    | 'table'
-    | 'presentation'
-    | 'monitor';
+  | 'code'
+  | 'terminal'
+  | 'globe'
+  | 'palette'
+  | 'database'
+  | 'git'
+  | 'cpu'
+  | 'image'
+  | 'file-text'
+  | 'table'
+  | 'presentation'
+  | 'monitor';
 }
 
 export type ProjectCategory = 'All' | 'Web' | 'AI';
@@ -65,8 +65,8 @@ export const PROFILE = {
   roleLine: 'Computer Science & Engineering Student | Software, Web & AI',
   heroSummary:
     'I am a B.E. Computer Science and Engineering student at Sethu Institute of Technology. I enjoy building simple, useful software, websites, and AI tools while learning something new every day.',
-  photoUrl: '/assets/aistudio/Profile_1e8338f3.png',
-  faviconUrl: '/assets/aistudio/icon_88fb16ff.png',
+  photoUrl: '/assets/Profile_1e8338f3.png',
+  faviconUrl: '/favicon.svg',
   resumePdfUrl: '/Guruprasath_R_S_Resume.pdf',
   location: 'Madurai, Tamil Nadu, India',
   email: 'guruprasathsg74@gmail.com',
@@ -131,7 +131,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   'Programming',
   'Web & Databases',
   'Tools & Systems',
-  'Hardware & Office',
+  'Hardware',
 ];
 
 export const SKILLS: SkillItem[] = [
@@ -152,13 +152,13 @@ export const SKILLS: SkillItem[] = [
   { name: 'Linux', category: 'Tools & Systems', note: 'Command line & workflows', iconKey: 'terminal' },
   { name: 'Windows', category: 'Tools & Systems', note: 'Desktop environment', iconKey: 'monitor' },
   { name: 'Photoshop', category: 'Tools & Systems', note: 'Visual editing & graphics', iconKey: 'image' },
+  { name: 'Word', category: 'Tools & Systems', note: 'Reports & documentation', iconKey: 'file-text' },
+  { name: 'Excel', category: 'Tools & Systems', note: 'Sheets & data tracking', iconKey: 'table' },
+  { name: 'PowerPoint', category: 'Tools & Systems', note: 'Clear slide decks', iconKey: 'presentation' },
 
-  // Hardware & Office
-  { name: 'Arduino', category: 'Hardware & Office', note: 'Microcontroller projects', iconKey: 'cpu' },
-  { name: 'Raspberry Pi Pico', category: 'Hardware & Office', note: 'Tiny board prototyping', iconKey: 'cpu' },
-  { name: 'Word', category: 'Hardware & Office', note: 'Reports & documentation', iconKey: 'file-text' },
-  { name: 'Excel', category: 'Hardware & Office', note: 'Sheets & data tracking', iconKey: 'table' },
-  { name: 'PowerPoint', category: 'Hardware & Office', note: 'Clear slide decks', iconKey: 'presentation' },
+  // Hardware
+  { name: 'Arduino', category: 'Hardware', note: 'Microcontroller projects', iconKey: 'cpu' },
+  { name: 'Raspberry Pi Pico', category: 'Hardware', note: 'Tiny board prototyping', iconKey: 'cpu' },
 ];
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = ['All', 'Web', 'AI'];
@@ -226,7 +226,7 @@ export const CERTIFICATES: CertificateItem[] = [
     period: 'Jan – Apr 2026',
     credentialNote: '12-Week Course · 4 Credits',
     scoreText: 'Score: 55%',
-    pdfPath: '/assets/aistudio/NPTEL_DATA_PYTHON_a72a992c.pdf',
+    pdfPath: '/assets/NPTEL_DATA_PYTHON_a72a992c.pdf',
     details: [
       'Funded by MoE, Govt. of India (Swayam / Skill India)',
       'Online Assignments: 20.94 / 25 · Proctored Exam: 34.37 / 75',
@@ -241,7 +241,7 @@ export const CERTIFICATES: CertificateItem[] = [
     period: 'December 2026',
     credentialNote: 'Course Completion Certificate',
     scoreText: 'Introduction to Java',
-    pdfPath: '/assets/aistudio/Intro_Java_e7603c39.pdf',
+    pdfPath: '/assets/Intro_Java_e7603c39.pdf',
     verifyUrl: 'https://verify.onwingspan.com',
     details: [
       'Completed on December 1, 2026 (Issued December 2, 2026)',
@@ -257,7 +257,7 @@ export const CERTIFICATES: CertificateItem[] = [
     period: 'Jul – Oct 2026',
     credentialNote: 'Elite · 12-Week Course · 4 Credits',
     scoreText: 'Elite · 67%',
-    pdfPath: '/assets/aistudio/Modern_C___374cca16.pdf',
+    pdfPath: '/assets/Modern_C___374cca16.pdf',
     details: [
       'Elite certification awarded by IIT Kharagpur / NPTEL',
       'Online Assignments: 23.91 / 25 · Proctored Exam: 42.75 / 75',
@@ -272,7 +272,7 @@ export const CERTIFICATES: CertificateItem[] = [
     period: '20 Dec – 27 Dec 2026',
     credentialNote: '3-Task Virtual Internship · MSME Registered',
     scoreText: 'Top Task: 95/100 (A)',
-    pdfPath: '/assets/aistudio/EdVyro-Certificate-Generative-AI-EDV-DEC26TODEC26-1541_e5c73f94.pdf',
+    pdfPath: '/assets/EdVyro-Certificate-Generative-AI-EDV-DEC26TODEC26-1541_e5c73f94.pdf',
     verifyUrl: 'https://edvyro.in/index.html?verify=EDV-DEC26TODEC26-1541',
     details: [
       'Task 1: Prompt Engineering Lab — Grade B (85/100)',

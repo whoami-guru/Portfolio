@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AmbientGrid } from './components/AmbientGrid';
 import { CertificateModal } from './components/CertificateModal';
 import { Navbar } from './components/Navbar';
@@ -10,14 +10,43 @@ type ThemeMode = 'dark' | 'light';
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
-    if (typeof window === 'undefined') return 'dark';
+    if (typeof window === 'undefined') return 'light';
     const saved = window.localStorage.getItem('portfolio-theme');
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   const [activeSection, setActiveSection] = useState<string>('home');
   const [resumeOpen, setResumeOpen] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState<CertificateItem | null>(null);
+  const navLockRef = useRef<string | null>(null);
+  const navLockTimerRef = useRef<number | null>(null);
+
+  const clearNavLock = useCallback(() => {
+    navLockRef.current = null;
+    if (navLockTimerRef.current !== null) {
+      window.clearTimeout(navLockTimerRef.current);
+      navLockTimerRef.current = null;
+    }
+  }, []);
+
+  const handleSelectSection = useCallback(
+    (sectionId: string) => {
+      const target = document.getElementById(sectionId);
+      setActiveSection(sectionId);
+      navLockRef.current = sectionId;
+
+      if (navLockTimerRef.current !== null) {
+        window.clearTimeout(navLockTimerRef.current);
+      }
+      navLockTimerRef.current = window.setTimeout(clearNavLock, 1400);
+
+      if (target) {
+        window.history.replaceState(null, '', `#${sectionId}`);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [clearNavLock]
+  );
 
   useEffect(() => {
     const root = document.documentElement;
@@ -30,12 +59,34 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    const handleScrollEnd = () => {
+      if (navLockRef.current !== null) {
+        const lockedId = navLockRef.current;
+        clearNavLock();
+        setActiveSection(lockedId);
+      }
+    };
+
+    const handleUserScrollIntent = () => {
+      if (navLockRef.current !== null) {
+        clearNavLock();
+      }
+    };
+
+    window.addEventListener('scrollend', handleScrollEnd);
+    window.addEventListener('wheel', handleUserScrollIntent, { passive: true });
+    window.addEventListener('touchmove', handleUserScrollIntent, { passive: true });
+
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
       (el): el is HTMLElement => el !== null
     );
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (navLockRef.current !== null) {
+          return;
+        }
+
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -50,8 +101,14 @@ export default function App() {
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      window.removeEventListener('scrollend', handleScrollEnd);
+      window.removeEventListener('wheel', handleUserScrollIntent);
+      window.removeEventListener('touchmove', handleUserScrollIntent);
+      clearNavLock();
+      observer.disconnect();
+    };
+  }, [clearNavLock]);
 
   return (
     <div className="relative min-h-screen bg-background text-foreground transition-colors">
@@ -61,6 +118,7 @@ export default function App() {
         activeSection={activeSection}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onSelectSection={handleSelectSection}
       />
 
       <PortfolioSections

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="shine" x1="8" y1="4" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+    <mask id="g-cut">
+      <rect width="64" height="64" fill="#FFFFFF" />
+      <polygon points="32,32 58,4 64,29 32,29" fill="#000000" />
+    </mask>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#shine)" stroke-width="1.5" />
+  <circle cx="32" cy="32" r="15.5" stroke="#FFFFFF" stroke-width="6.5" mask="url(#g-cut)" />
+  <rect x="31.5" y="29" width="19.25" height="6.25" rx="1.75" fill="#FFFFFF" />
+</svg>
