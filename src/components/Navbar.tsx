@@ -1,14 +1,15 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { type MouseEvent, useEffect, useState } from 'react';
 import { NAV_ITEMS, PROFILE } from '../data/portfolio';
 
 interface NavbarProps {
   activeSection: string;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+  onSelectSection: (sectionId: string) => void;
 }
 
-export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ activeSection, theme, onToggleTheme, onSelectSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -19,6 +20,12 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    event.preventDefault();
+    onSelectSection(sectionId);
+    setMobileOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/85 backdrop-blur-md transition-colors">
       <nav
@@ -27,6 +34,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
       >
         <a
           href="#home"
+          onClick={(e) => handleNavClick(e, 'home')}
           className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground whitespace-nowrap shrink-0"
         >
           <img
@@ -46,19 +54,25 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                 <a
                   href={`#${item.id}`}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group relative inline-flex items-center px-3 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={`group relative inline-flex items-center px-3 py-2 text-sm font-medium whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-primary'
-                      : 'text-muted-foreground hover:text-foreground'
+                      : 'text-muted-foreground transition-colors hover:text-foreground'
                   }`}
                 >
                   {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute right-3 bottom-1 left-3 h-0.5 origin-left rounded-full bg-primary transition-transform duration-200 ease-out motion-reduce:transition-none ${
-                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
-                  />
+                  {isActive ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-3 bottom-1 left-3 h-0.5 rounded-full bg-primary"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-3 bottom-1 left-3 h-0.5 origin-left scale-x-0 rounded-full bg-primary transition-transform duration-200 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                    />
+                  )}
                 </a>
               </li>
             );
@@ -97,7 +111,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => handleNavClick(e, item.id)}
                     className={`flex min-h-11 items-center rounded-xl px-3.5 text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-secondary text-primary'
