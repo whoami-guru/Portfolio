@@ -54,7 +54,7 @@ It showcases education, skills, projects, verified certificates, a printable/dow
 ├── public/
 │   ├── favicon.svg                     # Custom vector "G" monogram favicon
 │   ├── Guruprasath_R_S_Resume.pdf      # Downloadable one-page resume PDF
-│   └── assets/aistudio/                # Profile photo and uploaded certificate PDFs
+│   └── assets/                         # Profile photo and uploaded certificate PDFs
 ├── src/
 │   ├── main.tsx                        # React root entry point
 │   ├── App.tsx                         # Theme state, scroll tracking & modal wiring
