@@ -202,15 +202,16 @@ export const PROJECTS: ProjectItem[] = [
     visualType: 'handbook',
   },
   {
-    id: 'portfolio-v1',
+    id: 'portfolio-v2',
     title: 'Portfolio Website',
-    subtitle: 'My First Personal Website',
+    subtitle: 'Personal Developer Portfolio',
     category: 'Web',
-    language: 'HTML5 & CSS3',
+    language: 'React & TypeScript',
     description:
-      'My very first personal website built from scratch using HTML5 and CSS3 to share my profile, skills, and beginner web projects.',
-    highlights: ['Clean static site', 'Mobile-friendly', 'HTML5 & CSS3'],
-    githubUrl: 'https://github.com/whoami-guru/My_First_WebSite.git',
+      'My modern personal portfolio built with React, TypeScript, and Tailwind CSS to showcase my education, skills, projects, verified certificates, and interactive resume.',
+    highlights: ['Live web demo', 'Responsive & dark mode', 'React & TypeScript'],
+    liveUrl: 'https://guruprasath-dev-portfolio.vercel.app/',
+    githubUrl: 'https://github.com/whoami-guru/Portfolio.git',
     visualType: 'portfolio',
   },
 ];
