@@ -134,7 +134,7 @@ export function PortfolioSections({ onOpenResume, onSelectCertificate }: Portfol
       <section id="home" className="relative scroll-mt-20 overflow-hidden">
         <div aria-hidden="true" className="hero-grid-pattern pointer-events-none absolute inset-0" />
 
-        <div className="relative mx-auto max-w-6xl px-5 py-14 sm:py-20 lg:py-24">
+        <div className="relative mx-auto max-w-6xl px-5 pt-5 pb-12 sm:pt-7 sm:pb-14 lg:pt-7 lg:pb-16">
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_auto] lg:gap-16">
             <div className="min-w-0 text-center lg:text-left">
               <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-xs">

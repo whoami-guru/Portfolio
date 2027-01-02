@@ -59,12 +59,63 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+
+    let rafId: number | null = null;
+
+    const getCurrentSectionId = (): string => {
+      if (sections.length === 0) return 'home';
+
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY;
+      const viewportHeight = window.innerHeight;
+
+      if (scrollTop < 40) {
+        return sections[0].id;
+      }
+
+      if (scrollTop + viewportHeight >= docEl.scrollHeight - 4) {
+        return sections[sections.length - 1].id;
+      }
+
+      // Anchor line just below the 64px sticky navbar so a section scrolled to
+      // scroll-mt-20 (80px) is always matched accurately regardless of height.
+      const anchorY = Math.max(120, Math.min(viewportHeight * 0.25, 200));
+
+      let currentId = sections[0].id;
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          currentId = section.id;
+        } else {
+          break;
+        }
+      }
+      return currentId;
+    };
+
+    const updateActiveSection = () => {
+      rafId = null;
+      if (navLockRef.current !== null) {
+        return;
+      }
+      const nextId = getCurrentSectionId();
+      setActiveSection((prev) => (prev === nextId ? prev : nextId));
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
     const handleScrollEnd = () => {
       if (navLockRef.current !== null) {
-        const lockedId = navLockRef.current;
         clearNavLock();
-        setActiveSection(lockedId);
       }
+      updateActiveSection();
     };
 
     const handleUserScrollIntent = () => {
@@ -73,40 +124,24 @@ export default function App() {
       }
     };
 
+    updateActiveSection();
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
     window.addEventListener('scrollend', handleScrollEnd);
     window.addEventListener('wheel', handleUserScrollIntent, { passive: true });
     window.addEventListener('touchmove', handleUserScrollIntent, { passive: true });
 
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (navLockRef.current !== null) {
-          return;
-        }
-
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
       window.removeEventListener('scrollend', handleScrollEnd);
       window.removeEventListener('wheel', handleUserScrollIntent);
       window.removeEventListener('touchmove', handleUserScrollIntent);
       clearNavLock();
-      observer.disconnect();
     };
   }, [clearNavLock]);
 
